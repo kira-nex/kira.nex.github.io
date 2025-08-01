@@ -1,0 +1,314 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>NEXORIUM - Discord Server</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Share+Tech+Mono&display=swap');
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Orbitron', sans-serif;
+      background: radial-gradient(ellipse at bottom, #0d0d1a 0%, #000 100%);
+      color: #f2f2f2;
+      overflow-x: hidden;
+      position: relative;
+      transition: background 0.4s, color 0.4s;
+    }
+
+    /* Background layers */
+    body::before, body::after {
+      content: "";
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      z-index: -2;
+      opacity: 0.3;
+      pointer-events: none;
+    }
+
+    body::before {
+      background: url('https://raw.githubusercontent.com/KevinPatel04/Animated-Starfield/master/stars.png') repeat;
+      animation: starScroll 100s linear infinite;
+      opacity: 0.4;
+    }
+
+    body::after {
+      background: radial-gradient(circle at 50% 50%, rgba(0, 255, 255, 0.05) 0%, transparent 70%),
+                  url('https://www.transparenttextures.com/patterns/stardust.png');
+      animation: nebulaGlow 15s ease-in-out infinite alternate;
+    }
+
+    @keyframes starScroll {
+      0% { background-position: 0 0; }
+      100% { background-position: 10000px 10000px; }
+    }
+
+    @keyframes nebulaGlow {
+      0% { opacity: 0.3; }
+      100% { opacity: 0.6; }
+    }
+
+    header {
+      text-align: center;
+      padding: 60px 20px;
+    }
+
+    header img {
+      width: 150px;
+      margin-bottom: 15px;
+      border-radius: 50%;
+    }
+
+    header h1 {
+      font-size: 4em;
+      margin: 0;
+      color: #00ffe1;
+      font-weight: 900;
+      text-shadow: 0 0 15px #00ffe1cc, 0 0 30px #00ffe188;
+      animation: flicker 1.5s infinite alternate;
+      letter-spacing: 2px;
+    }
+
+    @keyframes flicker {
+      0% { opacity: 0.92; }
+      100% { opacity: 1; text-shadow: 0 0 25px #00ffe1cc, 0 0 40px #00ffe188; }
+    }
+
+    header p {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 1.2em;
+      color: #ccc;
+      margin-top: 10px;
+    }
+
+    #typing {
+      color: #00ffc3;
+      font-weight: bold;
+      font-size: 1.2em;
+      margin-top: 15px;
+      min-height: 24px;
+    }
+
+    .section {
+      padding: 50px 20px;
+      max-width: 1000px;
+      margin: auto;
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.7s ease-out;
+    }
+
+    .visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .section h2 {
+      color: #00bcd4;
+      margin-bottom: 20px;
+    }
+
+    .clubs, .rules {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    .club-card, .rule {
+      background-color: #1a1a2e;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 12px #00c8ff44;
+      transition: 0.3s ease;
+    }
+
+    .club-card:hover, .rule:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 20px #00ffe180;
+    }
+
+    .rule-content {
+      display: none;
+      padding-top: 10px;
+      color: #aaa;
+      font-size: 0.95em;
+    }
+
+    .join-btn {
+      display: block;
+      width: fit-content;
+      margin: 50px auto 30px;
+      background-color: #00bcd4;
+      color: black;
+      padding: 15px 30px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .join-btn:hover {
+      background-color: #0097a7;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      background-color: transparent;
+      color: #888;
+    }
+
+    .theme-toggle {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      background: #00bcd4;
+      border: none;
+      color: black;
+      font-weight: bold;
+      padding: 8px 16px;
+      border-radius: 25px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .theme-toggle:hover {
+      background: #0097a7;
+    }
+
+    .origin h2 {
+      color: #ff6f61;
+      font-size: 2.8em;
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .desc-box {
+      background: linear-gradient(135deg, #151525, #1d1d30);
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 0 25px #ff6f6180;
+      line-height: 1.8;
+      font-size: 1.1em;
+    }
+
+    .highlight {
+      color: #00bcd4;
+      font-weight: bold;
+    }
+
+    .glow {
+      color: #00ffc3;
+      font-weight: bold;
+    }
+
+    .rebirth {
+      margin-top: 20px;
+      font-size: 1.3em;
+      font-style: italic;
+      color: #f54291;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <button class="theme-toggle" onclick="toggleTheme()">🌙 Toggle Mode</button>
+    <img src="https://uploads.onecompiler.io/43qs5z6gx/43sdzqukm/1ae8ca2e-5d33-409c-b7df-8c3cb07151fa.gif" alt="Nexorium Logo" />
+    <h1>NEXORIUM</h1>
+    <p>Chatting, clubs & endless fun — join our Discord world!</p>
+    <div id="typing"></div>
+  </header>
+
+  <section class="section origin">
+    <h2>🔥 From the Ashes</h2>
+    <div class="desc-box">
+      <p><strong>From the ashes of <span class="highlight">Anichill</span>, rises <span class="highlight">NEXORIUM</span></strong> — a refined evolution of everything we once loved.</p>
+      <p>What began as a cozy, chill space has grown into a vibrant community built on <span class="glow">creativity</span>, <span class="glow">connection</span>, and <span class="glow">variety</span>.</p>
+      <p>Clubs for <strong>anime, gaming, editing, languages, and art</strong> — all under one name, reimagined.</p>
+      <p class="rebirth">NEXORIUM isn’t a reset. <strong>It’s a rebirth.</strong></p>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>✨ About Nexorium</h2>
+    <p>Welcome to NEXORIUM — a place to relax, chat, and vibe with cool people. Whether you're into gaming, anime, food, or editing, there's a club here for you.</p>
+  </section>
+
+  <section class="section">
+    <h2>🎉 Clubs & Communities</h2>
+    <div class="clubs">
+      <div class="club-card"><h3>🎮 Gaming Club</h3><p>Talk games, squad up, share your best clips.</p></div>
+      <div class="club-card"><h3>🍜 Anime Club</h3><p>From mainstream to hidden gems, all anime lovers welcome!</p></div>
+      <div class="club-card"><h3>🍕 Food Club</h3><p>Share your cravings, recipes, food pics & more!</p></div>
+      <div class="club-card"><h3>🎬 Editors Club</h3><p>Calling all video & photo editors — flex your skills!</p></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>📜 Server Rules (Click to Expand)</h2>
+    <div class="rules">
+      <div class="rule">Be respectful to everyone
+        <div class="rule-content">No bullying, harassment, or hate speech allowed under any circumstances.</div>
+      </div>
+      <div class="rule">No spam or self-promotion
+        <div class="rule-content">Avoid flooding channels or posting links without permission.</div>
+      </div>
+      <div class="rule">Use channels properly
+        <div class="rule-content">Keep discussions in the correct channels — follow the topic!</div>
+      </div>
+      <div class="rule">Follow Discord's TOS
+        <div class="rule-content">We strictly follow Discord’s Terms of Service and Community Guidelines.</div>
+      </div>
+    </div>
+  </section>
+
+  <a class="join-btn" href="https://discord.gg/JUJwcDukgb" target="_blank">🚀 Join NEXORIUM Now</a>
+
+  <footer>
+    &copy; 2025 NEXORIUM. All rights reserved.
+  </footer>
+
+  <script>
+    const typingText = "Find your people. Chill. Create. Connect.";
+    let i = 0;
+    const typingDiv = document.getElementById("typing");
+    function type() {
+      if (i < typingText.length) {
+        typingDiv.textContent += typingText.charAt(i);
+        i++;
+        setTimeout(type, 80);
+      }
+    }
+    type();
+
+    const sections = document.querySelectorAll('.section');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.1 });
+    sections.forEach(section => observer.observe(section));
+
+    const rules = document.querySelectorAll('.rule');
+    rules.forEach(rule => {
+      rule.addEventListener('click', () => {
+        const content = rule.querySelector('.rule-content');
+        content.style.display = content.style.display === 'block' ? 'none' : 'block';
+      });
+    });
+
+    function toggleTheme() {
+      document.body.classList.toggle('light');
+    }
+  </script>
+
+</body>
+</html>
